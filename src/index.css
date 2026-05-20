@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #030014;
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* Custom Webkit Scrollbars for futuristic styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030014;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(189, 0, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* Custom styling layers and variables */
+@layer utilities {
+  .text-glow-blue {
+    text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+  }
+  
+  .text-glow-purple {
+    text-shadow: 0 0 15px rgba(189, 0, 255, 0.6);
+  }
+
+  .text-glow-white {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  }
+  
+  .text-gradient-slate {
+    background: linear-gradient(135deg, #ffffff 30%, rgba(255, 255, 255, 0.65) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .text-gradient-neon {
+    background: linear-gradient(90deg, #00f0ff 0%, #bd00ff 50%, #00ffd8 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 10s linear infinite;
+  }
+  
+  .glassmorphism {
+    background: rgba(3, 0, 20, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .glassmorphism-card {
+    background: rgba(3, 0, 20, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+  
+  .glassmorphism-card:hover {
+    background: rgba(6, 0, 30, 0.75);
+    border-color: rgba(0, 240, 255, 0.3);
+    box-shadow: 0 20px 40px -10px rgba(0, 240, 255, 0.15), 
+                inset 0 0 12px rgba(0, 240, 255, 0.05);
+  }
+
+  .glassmorphism-card-purple:hover {
+    background: rgba(6, 0, 30, 0.75);
+    border-color: rgba(189, 0, 255, 0.3);
+    box-shadow: 0 20px 40px -10px rgba(189, 0, 255, 0.15), 
+                inset 0 0 12px rgba(189, 0, 255, 0.05);
+  }
+
+  .glow-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .glow-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.15),
+      transparent
+    );
+    transition: all 0.5s;
+  }
+
+  .glow-btn:hover::before {
+    left: 100%;
+  }
+
+  .glow-btn-blue {
+    background: linear-gradient(90deg, #00f0ff, #00ffd8);
+    color: #030014;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.35);
+  }
+  
+  .glow-btn-blue:hover {
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.65);
+    transform: translateY(-2px);
+  }
+  
+  .glow-btn-purple {
+    background: linear-gradient(90deg, #bd00ff, #6600ff);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(189, 0, 255, 0.35);
+  }
+  
+  .glow-btn-purple:hover {
+    box-shadow: 0 0 25px rgba(189, 0, 255, 0.65);
+    transform: translateY(-2px);
+  }
+  
+  .grid-bg {
+    background-size: 50px 50px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  }
+
+  .glow-radial-blue {
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, transparent 60%);
+  }
+
+  .glow-radial-purple {
+    background: radial-gradient(circle, rgba(189, 0, 255, 0.15) 0%, transparent 60%);
+  }
+}
+
+/* Custom animations keys and flows */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
